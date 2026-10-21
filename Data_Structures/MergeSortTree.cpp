@@ -227,7 +227,7 @@ int raiz1(int x){
     int k=(int)sqrt(x);
     if(k*k==x) return k;
     return -1;
-}
+}   
 
 struct MergeTree{
     int n;
@@ -266,6 +266,7 @@ struct MergeTree{
         return qry2(2*u,l,mid,ql,qr,x)+qry2(2*u+1,mid+1,r,ql,qr,x);
     }
 };
+
 signed main(){
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
