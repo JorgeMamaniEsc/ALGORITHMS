@@ -275,18 +275,30 @@ struct cosa{
     }
 };
 
-const int mx=5e5+5;
+const int mx=5e3+5;
 int fact[mx],inv[mx];
 void ini(){
     fact[0]=1;
-    rep(i,1,mx,1) fact[i]=(fact[i-1]*i)%MOD;
+    for(int i=1;i<mx;i++) fact[i]=(fact[i-1]*i)%MOD;
     inv[mx-1]=mp(fact[mx-1],MOD-2);
-    nrep(i,mx-2,0,1) inv[i]=(inv[i+1]*(i+1))%MOD;
+    for(int i=mx-2;i>=0;i--) inv[i]=(inv[i+1]*(i+1))%MOD;
 }
 int com(int n,int k){
     if(k<0||k>n) return 0;
     int a=(inv[k]*inv[n-k])%MOD;
     return (fact[n]*a)%MOD;
+}
+int bell[mx];
+void pre(){
+    //esto es n*n ojo
+    bell[0]=1;
+    bell[1]=1;
+    for(int i=2;i<mx;i++){
+        for(int j=0;j<i;j++){
+            bell[i]+=com(i-1,j)*bell[j]%MOD;
+            bell[i]%=MOD;
+        }
+    }
 }
 int perm(int n, int k) {
     if (k<0||k>n) return 0;

@@ -287,6 +287,7 @@ struct SegTree{
         qadd.assign(4*n+1,0);
         qset.assign(4*n+1,0);
         ok.assign(4*n+1,false);
+        
     }
     void push(int u,int l,int r){
         if(l==r) return;
@@ -315,7 +316,7 @@ struct SegTree{
         qadd[u]=0;
     }
     int merge(int izq,int der){
-        return max(izq,der);
+        return (izq+der);
     }
     void build(int u,int l,int r){
         if(l==r){
